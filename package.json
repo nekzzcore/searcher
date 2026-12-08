@@ -1,0 +1,19 @@
+{
+  "name": "searcher",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Desktop freelance order radar",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "telegram:login": "python3 python/telegram_engine.py --login",
+    "daemon": "node service.js"
+  },
+  "devDependencies": {
+    "electron": "latest"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

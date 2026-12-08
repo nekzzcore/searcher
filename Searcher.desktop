@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Searcher
+Comment=Радар фриланс-заказов — Telegram и открытые RSS-ленты
+Exec=/bin/sh /home/sayonara/myMiniProjects/Searcher/app/launch-searcher.sh
+TryExec=/usr/bin/npm
+Path=/home/sayonara/myMiniProjects/Searcher/app
+Icon=/home/sayonara/myMiniProjects/Searcher/app/searcher-icon.png
+Terminal=false
+Categories=Development;
+StartupNotify=true
+StartupWMClass=searcher

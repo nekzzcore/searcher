@@ -1,0 +1,5 @@
+Mode: built-in image_gen (ImageGen). Transparent background. Saved without image editing.
+Final asset: /home/sayonara/searcher/searcher-icon.png
+
+Exact prompt:
+Create one polished Linux desktop application icon for Searcher, freelance opportunity radar. Square 1024x1024 icon, large centered radar-compass glyph with three clean concentric rings and a diagonal scanning needle, one bright radar blip. NCD Slate & Indigo palette: midnight navy rounded-square tile, luminous violet and electric indigo neon, small cyan highlight, subtle restrained bloom. Premium minimal 3D glass/enamel finish, bold readable silhouette even at 48px, front view, generous safe margins, no text, no letters, no watermark. Background outside rounded tile transparent.

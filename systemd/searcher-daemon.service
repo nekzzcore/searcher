@@ -1,0 +1,20 @@
+[Unit]
+Description=Searcher background freelance radar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/sayonara/myMiniProjects/Searcher/app
+ExecStart=/usr/bin/node /home/sayonara/myMiniProjects/Searcher/app/service.js
+Environment=NODE_ENV=production
+Environment=SEARCHER_DATA_DIR=/home/sayonara/.searcher
+Environment=PATH=/home/sayonara/myMiniProjects/Searcher/app/.venv/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=default.target

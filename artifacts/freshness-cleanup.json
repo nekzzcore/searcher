@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-11T11:47:34.643Z",
+  "cutoff": "2026-11-09T11:47:34.643Z",
+  "before": 53,
+  "removed": 0,
+  "removedOver600Days": 0,
+  "remaining": 53,
+  "allRemainingWithin48Hours": true,
+  "oldestRemaining": "2026-11-10T08:29:43.000Z",
+  "backup": "/home/sayonara/.searcher/searcher.before-freshness-48h.json",
+  "initialAudit": {
+    "at": "2026-11-11T11:40:40.995Z",
+    "total": 96,
+    "olderThan48Hours": 45,
+    "over600Days": 18
+  },
+  "note": "К моменту финальной очистки файл уже содержал только свежие записи. Проверено отсутствие старых; число новых записей может меняться в работающем приложении."
+}

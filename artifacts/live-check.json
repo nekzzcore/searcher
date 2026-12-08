@@ -1,0 +1,66 @@
+{
+  "at": "2026-11-11T11:50:55.314Z",
+  "version": "1.6.0",
+  "summary": {
+    "checked": 10,
+    "added": 0,
+    "skipped": 0,
+    "errors": 10
+  },
+  "online": 0,
+  "total": 10,
+  "remainingOrders": 53,
+  "allWithin48Hours": true,
+  "statuses": {
+    "tg:digitaltender": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:37.813Z"
+    },
+    "tg:FreelancehuntProjects": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:40.314Z"
+    },
+    "tg:job_for_bots": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:42.814Z"
+    },
+    "tg:tgram_jobs": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:45.314Z"
+    },
+    "tg:needdev": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:47.814Z"
+    },
+    "fl": {
+      "state": "error",
+      "message": "Источники недоступны: www.fl.ru: getaddrinfo ENOTFOUND www.fl.ru",
+      "at": "2026-11-11T11:50:42.815Z"
+    },
+    "freelancehunt-rss": {
+      "state": "error",
+      "message": "Источники недоступны: freelancehunt.com: getaddrinfo ENOTFOUND freelancehunt.com · freelancehunt.com: getaddrinfo ENOTFOUND freelancehunt.com",
+      "at": "2026-11-11T11:50:45.315Z"
+    },
+    "public-tg:job_for_bots": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:50.313Z"
+    },
+    "public-tg:digitaltender": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:52.814Z"
+    },
+    "public-tg:FreelancehuntProjects": {
+      "state": "error",
+      "message": "Источники недоступны: rsshub.app: getaddrinfo ENOTFOUND rsshub.app · t.me: getaddrinfo ENOTFOUND t.me",
+      "at": "2026-11-11T11:50:55.314Z"
+    }
+  }
+}
