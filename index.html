@@ -21,6 +21,7 @@
  <button id="perfect-only" class="secondary full match-filter" aria-pressed="false">🟢 Показывать только 100% подходящие под Codex</button>
  <div class="filter-heading"><span>Минимальный бюджет</span><strong id="budget-label">Любой</strong></div><input id="budget" type="range" min="0" max="50000" step="1000" value="0" aria-label="Минимальный бюджет"><div class="range-labels"><span>1 000 ₽</span><span>50 000+ ₽</span></div>
  <label class="check-row compact"><input id="negotiable" type="checkbox" checked>Включать договорную цену</label>
+ <label class="check-row compact"><input id="rub-only" type="checkbox" checked>Только рубли (скрыть $ и €)</label>
  <div class="section-label">КЛЮЧЕВЫЕ СЛОВА <span id="trigger-count">0</span></div><div id="triggers" class="chips"></div><form id="trigger-form" class="inline-input"><input id="trigger-input" placeholder="Добавить триггер…" maxlength="80" aria-label="Новый триггер"><button aria-label="Добавить триггер">+</button></form>
  <div class="section-label">МИНУС-СЛОВА <span id="negative-count">0</span></div><p class="negative-caption">Исключить задачи</p><div id="negative-words" class="chips"></div><form id="negative-form" class="inline-input"><input id="negative-input" placeholder="Исключить слово / фразу…" maxlength="80" aria-label="Минус-слово"><button aria-label="Добавить минус-слово">+</button></form>
  <div class="section-label">ИСТОЧНИКИ <button id="source-add" class="text-button" title="Добавить источник">+</button></div><div id="sources" class="sources"></div>
