@@ -10,6 +10,8 @@ let state={orders:[],settings:{sources:[],categories:[],triggers:[],exclude:[]},
 let selected=null,tab='all',query='',sort='new',map=null,marker=null,mapOrder=null,toastTimer,saveQueue=Promise.resolve();
 const drafts=new Map();
 const proposalPrices=new Map();
+const RUB_ONLY_KEY='searcher-rub-only';
+function rubOnly(){try{return localStorage.getItem(RUB_ONLY_KEY)!=='0';}catch(error){return true;}}
 let reader,feedRenderPending=false;
 const escape=text=>String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(message){$('toast').textContent=String(message);$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
@@ -35,6 +37,7 @@ function filtered(viewTab=tab){
     &&(!s.categories.length||o.tags.some(t=>s.categories.includes(t)))
     &&(!query||(o.title+' '+orderText.description(o)+' '+o.source).toLocaleLowerCase().includes(query.toLocaleLowerCase()))
     &&(o.amount!==null||s.includeNegotiable!==false)
+    &&(!rubOnly()||o.currency==='RUB'||(o.amount===null&&s.includeNegotiable!==false))
     &&(!s.minBudget||(o.currency==='RUB'&&o.amount>=s.minBudget)||(o.amount===null&&s.includeNegotiable))
     &&(!s.triggers.length||s.triggers.some(t=>(o.title+' '+orderText.description(o)).toLocaleLowerCase().includes(t.toLocaleLowerCase())))
     &&!matching.excluded(o,s.exclude)
@@ -70,6 +73,7 @@ function renderFilters(){
   $('categories').innerHTML=Object.entries(CATEGORIES).map(([id,[icon,label]])=>`<label class="check-row"><input type="checkbox" data-category="${id}" ${s.categories.includes(id)?'checked':''}><span class="category-icon">${icon}</span>${label}<em>${state.orders.filter(o=>o.tags.includes(id)).length}</em></label>`).join('');
   $('budget').value=s.minBudget;$('budget-label').textContent=s.minBudget?new Intl.NumberFormat('ru-RU').format(s.minBudget)+(s.minBudget===50000?'+ ₽':' ₽'):'Любой';
   $('negotiable').checked=s.includeNegotiable;
+  $('rub-only').checked=rubOnly();
   $('triggers').innerHTML=s.triggers.map((t,i)=>`<span class="chip">${escape(t)}<button data-trigger-remove="${i}" aria-label="Удалить ${escape(t)}">×</button></span>`).join('');
   $('trigger-count').textContent=s.triggers.length;
   $('negative-words').innerHTML=s.exclude.map((word,i)=>`<span class="chip negative">${escape(word)}<button data-negative-remove="${i}" aria-label="Удалить ${escape(word)}">×</button></span>`).join('');
@@ -208,6 +212,7 @@ function setup(){
   $('budget').oninput=e=>{$('budget-label').textContent=Number(e.target.value)?new Intl.NumberFormat('ru-RU').format(e.target.value)+' ₽':'Любой';};
   $('budget').onchange=action(async e=>{await save({minBudget:Number(e.target.value)});renderFeed();});
   $('negotiable').onchange=action(async e=>{await save({includeNegotiable:e.target.checked});renderFeed();});
+  $('rub-only').onchange=e=>{try{localStorage.setItem(RUB_ONLY_KEY,e.target.checked?'1':'0');}catch(error){}renderFeed();};
   $('trigger-form').onsubmit=action(async e=>{e.preventDefault();const value=$('trigger-input').value.trim();if(value&&!state.settings.triggers.includes(value)){await save({triggers:[...state.settings.triggers,value]});$('trigger-input').value='';renderFilters();renderFeed();}});
   $('triggers').onclick=action(async e=>{const button=e.target.closest('[data-trigger-remove]');if(button){await save({triggers:state.settings.triggers.filter((_,i)=>i!==Number(button.dataset.triggerRemove))});renderFilters();renderFeed();}});
   $('sources').onchange=action(async e=>{const id=e.target.dataset.source;if(id){await save({sources:state.settings.sources.map(s=>s.id===id?{...s,enabled:e.target.checked}:s)});renderStatus();}});
