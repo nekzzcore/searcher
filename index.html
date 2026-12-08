@@ -1,1 +1,68 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Searcher — радар заказов</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer src="engine/freshness.js"></script><script defer src="engine/order-text.js"></script><script defer src="engine/matching.js"></script><script defer src="reader.js"></script><script defer src="engine/proposal-context.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-symbol">⌁</div><div><h1>SEARCHER<span>●</span></h1><small>YOUR NEXT OPPORTUNITY</small></div></div>
+ <div class="radar-control"><div><span class="live-dot" id="live-dot"></span><strong id="run-label">Радар на паузе</strong></div><button id="run-toggle" class="toggle" aria-label="Включить радар" aria-pressed="false"><span></span></button><p id="connection-summary">Подключите источники и начните поиск</p></div>
+ <div class="section-label">ПРОСТРАНСТВО <span>01</span></div>
+ <nav class="navigation"><button class="nav-item active" data-tab="all"><span>◉</span> Все заказы <b id="all-count">0</b></button><button class="nav-item" data-tab="starred"><span>☆</span> Избранное <b id="star-count">0</b></button><button class="nav-item" data-tab="working"><span>▣</span> В работе <b id="work-count">0</b></button></nav>
+ <div class="section-label">КАТЕГОРИИ <span>⌘</span></div><div id="categories" class="check-list"></div>
+ <button id="perfect-only" class="secondary full match-filter" aria-pressed="false">🟢 Показывать только 100% подходящие под Codex</button>
+ <div class="filter-heading"><span>Минимальный бюджет</span><strong id="budget-label">Любой</strong></div><input id="budget" type="range" min="0" max="50000" step="1000" value="0" aria-label="Минимальный бюджет"><div class="range-labels"><span>1 000 ₽</span><span>50 000+ ₽</span></div>
+ <label class="check-row compact"><input id="negotiable" type="checkbox" checked>Включать договорную цену</label>
+ <div class="section-label">КЛЮЧЕВЫЕ СЛОВА <span id="trigger-count">0</span></div><div id="triggers" class="chips"></div><form id="trigger-form" class="inline-input"><input id="trigger-input" placeholder="Добавить триггер…" maxlength="80" aria-label="Новый триггер"><button aria-label="Добавить триггер">+</button></form>
+ <div class="section-label">МИНУС-СЛОВА <span id="negative-count">0</span></div><p class="negative-caption">Исключить задачи</p><div id="negative-words" class="chips"></div><form id="negative-form" class="inline-input"><input id="negative-input" placeholder="Исключить слово / фразу…" maxlength="80" aria-label="Минус-слово"><button aria-label="Добавить минус-слово">+</button></form>
+ <div class="section-label">ИСТОЧНИКИ <button id="source-add" class="text-button" title="Добавить источник">+</button></div><div id="sources" class="sources"></div>
+ <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Светлая тема</span></button>
+<button id="settings-open" class="settings-link">⚙ <span>Настройки приложения</span><span>↗</span></button>
+ <div class="sidebar-footer"><span class="tiny-orbit">◌</span><span>SEARCHER <b>2.2</b></span><span>LOCAL FIRST</span></div>
+</aside>
+<main class="feed-column">
+ <header class="feed-header"><div><div class="eyebrow">РАДАР ВОЗМОЖНОСТЕЙ <span class="badge subtle">CODEX READY</span></div><h2>Следующий заказ.<br><span>На твоих условиях.</span></h2><p>Боты, сайты и автоматизация — всё в одном потоке.</p></div><div class="header-tools"><div id="daemon-status" class="daemon-status" role="status">Фоновый радар: Проверка…</div><button id="force-fetch" class="primary force-fetch">⚡️ Проверить поток</button><div class="orb"><div class="orbit"></div><i></i><span>⌁</span></div></div></header>
+ <div class="metrics"><div><small>В радаре</small><strong id="metric-total">0 <span>заказов</span></strong></div><div><small>Потенциал · RUB</small><strong id="metric-budget">0 <span>₽</span></strong></div><div><small>Источники онлайн</small><strong id="metric-online">0 <span>/ 0</span></strong></div></div>
+ <div class="search-line"><span>⌕</span><input id="search" placeholder="Поиск по задачам, стеку или источнику…" aria-label="Поиск заказов"><kbd>Ctrl K</kbd><button id="refresh" title="Переподключить источники">↻</button></div>
+ <p id="fetch-report" class="source-report" role="status" hidden></p><div class="feed-toolbar"><div><h3 id="feed-title">Живая лента</h3><span id="visible-count">0 заказов</span></div><select id="sort" aria-label="Сортировка"><option value="new">Сначала новые ↓</option><option value="budget">Бюджет по убыванию ↓</option></select></div>
+ <section id="orders" class="orders" aria-label="Лента заказов"></section>
+ <footer class="feed-footer"><span>✦ Меньше поиска. Больше разработки.</span></footer>
+</main>
+<aside class="detail-column"><div class="detail-heading"><span>КАРТОЧКА ВОЗМОЖНОСТИ</span><span>↗</span></div><div id="detail-empty" class="detail-empty"><div class="empty-radar">◎</div><h3>Всё начинается с задачи</h3><p>Выберите заказ в ленте — здесь появятся детали, контакты и черновик отклика.</p></div>
+<div id="detail-content" hidden>
+<div class="detail-reading-actions"><button id="read-order" class="primary full reader-action">📖 Читать ТЗ полностью</button><button id="copy-order" class="secondary full">📋 Скопировать ТЗ</button></div>
+ <section class="client-section"><div class="section-label">ДОСЬЕ ЗАКАЗЧИКА <span>◈</span></div><div class="client-header"><div id="client-avatar" class="avatar">?</div><div><h3 id="client-name"></h3><span id="client-type" class="muted"></span></div></div><p id="client-bio" class="client-bio"></p><div id="client-fields" class="client-fields"></div><div id="client-links" class="client-links"></div><p class="provenance" id="provenance"></p></section>
+ <section class="full-description"><div class="mini-heading"><h3>Полный текст заказа</h3><button id="original" class="text-button">Источник ↗</button></div><p id="order-full"></p></section>
+ <div id="remote-badge" class="remote-badge">🌍 Удалённая работа (Remote)</div>
+ <section id="map-section" class="map-section" hidden><div class="mini-heading"><h3>География</h3><span id="map-location">Город не указан</span></div><div class="map-wrap"><div id="map"></div><div id="map-placeholder" class="map-placeholder"><span>⌖</span><p>Местоположение не опубликовано</p></div></div><button id="geo-button" class="text-button" hidden>Показать опубликованный адрес на карте →</button><small class="map-note">© OpenStreetMap · расположение приблизительное</small></section>
+ <section class="proposal-section"><div class="mini-heading"><h3><span class="spark">✦</span> Proposal Copilot</h3><span class="badge subtle">LOCAL</span></div><p>Черновик с учётом задачи и ожидаемого результата.<br>Проверьте оценку перед отправкой.</p><button id="generate" class="primary full">✦ Сгенерировать отклик</button><div class="demo-strategy"><label for="demo-price">Ваша цена</label><input id="demo-price" maxlength="80" placeholder="Договорная — укажите цену" aria-label="Цена предложения"><button id="generate-demo" class="secondary full">🔥 Стратегия Демо</button><small>Цена берётся из бюджета заказа. Вы можете изменить её перед генерацией.</small></div><textarea id="proposal" placeholder="Здесь появится черновик. Его можно отредактировать…" aria-label="Черновик отклика"></textarea><button id="copy-proposal" class="secondary full">▢ Скопировать отклик</button><div class="private-note">♧ Генерируется локально. Данные остаются на ПК.</div></section>
+
+</div></aside>
+</div>
+<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-heading"><h2>Настройки радара</h2><button type="button" id="settings-close" class="icon-button" aria-label="Закрыть">×</button></div><p class="muted">Локальное хранилище: <code id="data-path"></code></p><label>Ссылка на портфолио / подпись<input id="portfolio" placeholder="https://…"></label><label>Минус-слова (Исключить задачи, через запятую)<input id="exclude" placeholder="без ии, без нейросетей, n8n, 1с, c++, bitrix, laravel"></label><label class="check-row"><input id="auto-geo" type="checkbox">Автоматически искать опубликованный адрес на карте</label><p class="hint">В Photon передаётся только опубликованный адрес из объявления. Геокодинг кэшируется; запросы не чаще раза в 2,5 секунды.</p><section class="telegram-connect" aria-labelledby="telegram-title">
+<h3 id="telegram-title">Подключение Telegram</h3><p class="hint">Ключи вашего аккаунта с my.telegram.org. Подпишитесь на нужные публичные каналы в Telegram.</p>
+<div class="telegram-grid">
+<label>API_ID<input id="telegram-api-id" inputmode="numeric" autocomplete="off" placeholder="12345678"></label>
+<label>API_HASH<input id="telegram-api-hash" type="password" autocomplete="off" spellcheck="false" placeholder="32 символа с my.telegram.org"></label>
+<label class="phone-field">Телефон<input id="telegram-phone" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67"></label>
+</div>
+<div class="auth-actions"><button id="telegram-connect" type="button" class="primary">Подключить Telegram</button><button id="telegram-cancel" type="button" class="secondary" hidden>Отменить вход</button></div>
+<p id="telegram-status" class="auth-status" role="status">RSS работает без Telegram. Подключите аккаунт для мониторинга каналов.</p><p class="hint">API_ID, API_HASH и телефон сохраняются локально с правами 600. Код и пароль 2FA не сохраняются.</p>
+</section><button type="button" id="export" class="secondary">↓ Экспорт заказов и истории в JSON</button><div class="dialog-actions"><button class="primary" type="submit">Сохранить настройки</button></div></form></dialog>
+<dialog id="source-dialog"><form id="source-form"><div class="dialog-heading"><h2>Новый источник</h2><button type="button" id="source-close" class="icon-button" aria-label="Закрыть">×</button></div><label>Название<input id="source-name" required maxlength="100" placeholder="IT Orders"></label><label>Тип<select id="source-type"><option value="telegram">Telegram: публичный канал / чат</option><option value="rss">RSS / Atom лента</option><option value="jsonfeed">Публичный JSON Feed</option><option value="telegram-web">Публичная страница t.me/s/…</option><option value="manual">Ссылка для ручного просмотра</option></select></label><label>Username без @ или HTTPS URL<input id="source-value" required placeholder="digitaltender"></label><p class="hint">Для Telegram нужна подписка вашего аккаунта. Для RSS — открытая XML-лента, а не обычная страница сайта.</p><div class="dialog-actions"><button class="primary" type="submit">Добавить источник</button></div></form></dialog>
+<dialog id="telegram-dialog" aria-labelledby="telegram-dialog-title"><div class="dialog-heading"><h2 id="telegram-dialog-title">Вход в Telegram</h2><button id="telegram-dialog-close" type="button" class="icon-button" aria-label="Отменить вход">×</button></div><p id="telegram-dialog-status" class="auth-status" role="status"></p><div id="telegram-step" class="auth-step" hidden><label><span id="telegram-step-label">Код из Telegram</span><input id="telegram-value" autocomplete="one-time-code" inputmode="numeric" placeholder="12345"></label><button id="telegram-submit" type="button" class="secondary full">Подтвердить</button></div>
+<div class="dialog-actions"><button id="telegram-dialog-cancel" type="button" class="secondary">Отменить вход</button></div></dialog>
+<dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title">
+ <header class="reader-toolbar"><div class="reader-brand"><span>SEARCHER / READER MODE</span><p id="reader-status" role="status" aria-live="polite"></p></div><div class="reader-toolbar-actions"><button id="reader-copy" class="primary">📋 Скопировать весь текст ТЗ</button><button id="reader-close" class="secondary" aria-label="Закрыть режим чтения">✖️ Закрыть <kbd>Esc</kbd></button></div></header>
+ <main id="reader-body" class="reader-body" tabindex="0" aria-label="Полный текст технического задания"><article class="reader-article"><h2 id="reader-title"></h2><p id="reader-source" class="reader-source"></p><div class="reader-original-actions"><p id="reader-source-warning" class="reader-source-warning" hidden>Источник мог передать только сокращённое описание. Полный опубликованный текст проверьте на сайте источника.</p><button id="reader-original" class="primary" hidden>🔗 Открыть полный текст на сайте источника</button></div><div id="reader-text" class="reader-text"></div></article></main>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
